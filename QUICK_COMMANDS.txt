@@ -1,0 +1,166 @@
+═══════════════════════════════════════════════════════════════
+  🏠🚗 RENTALCOMMODITY - QUICK COMMANDS REFERENCE
+═══════════════════════════════════════════════════════════════
+
+📁 NAVIGATION
+═══════════════════════════════════════════════════════════════
+cd "Rental Comm\Rental Comm"           # Go to project root
+cd backend                              # Go to backend folder
+cd frontend                             # Go to frontend folder
+cd ..                                   # Go back one directory
+
+🔧 BACKEND COMMANDS
+═══════════════════════════════════════════════════════════════
+cd backend
+npm install                             # Install all dependencies
+npm start                               # Start in production mode
+npm run dev                             # Start in development mode (with nodemon)
+node server.js                          # Start server directly
+
+copy .env.example .env                  # Create environment file (Windows)
+cp .env.example .env                    # Create environment file (Mac/Linux)
+
+⚛️ FRONTEND COMMANDS
+═══════════════════════════════════════════════════════════════
+cd frontend
+npm install                             # Install all dependencies
+npm start                               # Start development server (port 3000)
+npm run build                           # Build for production
+npm test                                # Run tests
+
+🗄️ MONGODB COMMANDS
+═══════════════════════════════════════════════════════════════
+mongod                                  # Start MongoDB (Windows)
+sudo systemctl start mongod             # Start MongoDB (Linux)
+brew services start mongodb-community   # Start MongoDB (Mac)
+
+mongo                                   # Connect to MongoDB shell
+mongod --version                        # Check MongoDB version
+mongosh                                 # MongoDB shell (newer versions)
+
+# Inside MongoDB shell:
+show dbs                                # List all databases
+use rentalcommodity                     # Switch to project database
+show collections                        # List all collections
+db.users.find()                         # View all users
+db.listings.find()                      # View all listings
+db.bookings.find()                      # View all bookings
+
+📦 NPM QUICK FIXES
+═══════════════════════════════════════════════════════════════
+npm cache clean --force                 # Clear npm cache
+rd /s /q node_modules                   # Delete node_modules (Windows)
+rm -rf node_modules                     # Delete node_modules (Mac/Linux)
+del package-lock.json                   # Delete lock file (Windows)
+rm package-lock.json                    # Delete lock file (Mac/Linux)
+npm install                             # Reinstall everything
+
+🧪 API TESTING (using cURL)
+═══════════════════════════════════════════════════════════════
+
+# Register User
+curl -X POST http://localhost:5000/api/auth/register ^
+  -H "Content-Type: application/json" ^
+  -d "{\"name\":\"John Doe\",\"email\":\"john@example.com\",\"password\":\"password123\",\"role\":\"seller\"}"
+
+# Login
+curl -X POST http://localhost:5000/api/auth/login ^
+  -H "Content-Type: application/json" ^
+  -d "{\"email\":\"john@example.com\",\"password\":\"password123\"}"
+
+# Get Listings
+curl http://localhost:5000/api/listings
+
+# Get Listings with Filters
+curl "http://localhost:5000/api/listings?category=car&city=Mumbai&minPrice=1000&maxPrice=5000"
+
+# Create Listing (needs token)
+curl -X POST http://localhost:5000/api/listings ^
+  -H "Content-Type: application/json" ^
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" ^
+  -d "{\"category\":\"car\",\"title\":\"Honda Civic\",\"description\":\"Great car\",\"price\":{\"daily\":3000},\"location\":{\"address\":\"123 Main\",\"city\":\"Mumbai\",\"state\":\"Maharashtra\",\"pincode\":\"400001\"},\"images\":[\"img.jpg\"]}"
+
+🐛 DEBUGGING
+═══════════════════════════════════════════════════════════════
+# Check what's running on port
+netstat -ano | findstr :5000            # Windows
+lsof -i :5000                           # Mac/Linux
+
+# Kill process on port (if needed)
+# Windows: Find PID from above, then:
+taskkill /PID <PID> /F
+
+# Mac/Linux:
+kill -9 <PID>
+
+# View backend logs
+npm run dev                             # Logs show in terminal
+
+# View MongoDB logs
+# Windows: C:\Program Files\MongoDB\Server\6.0\log\mongod.log
+# Linux: /var/log/mongodb/mongod.log
+
+🔐 GENERATE SECRETS
+═══════════════════════════════════════════════════════════════
+# JWT Secret (32+ random characters)
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+# Password hash (for testing)
+node -e "const bcrypt=require('bcryptjs');bcrypt.hash('password123',10).then(h=>console.log(h))"
+
+🚀 DEPLOYMENT PREPARATION
+═══════════════════════════════════════════════════════════════
+# Backend
+cd backend
+npm install --production                # Install only production dependencies
+NODE_ENV=production npm start           # Run in production mode
+
+# Frontend
+cd frontend
+npm run build                           # Create optimized build
+# Serve build folder with static server
+
+📊 PROJECT STATUS CHECK
+═══════════════════════════════════════════════════════════════
+node --version                          # Check Node.js version
+npm --version                           # Check npm version
+mongod --version                        # Check MongoDB version
+
+# Check if services are running
+curl http://localhost:5000/health       # Backend health check
+curl http://localhost:3000              # Frontend check
+
+🔄 RESET DATABASE (CAUTION!)
+═══════════════════════════════════════════════════════════════
+# In MongoDB shell:
+use rentalcommodity
+db.dropDatabase()                       # Deletes entire database!
+
+🎨 QUICK EDITS
+═══════════════════════════════════════════════════════════════
+# Open in VS Code
+code .                                  # Open current folder
+code backend                            # Open backend folder
+code frontend                           # Open frontend folder
+
+# Open .env file
+code backend\.env                       # Windows
+code backend/.env                       # Mac/Linux
+
+📝 GIT COMMANDS (Optional)
+═══════════════════════════════════════════════════════════════
+git init                                # Initialize git repository
+git add .                               # Stage all changes
+git commit -m "Initial commit"          # Commit changes
+git status                              # Check status
+git log                                 # View commit history
+
+🆘 HELP & DOCUMENTATION
+═══════════════════════════════════════════════════════════════
+See README.md                           # Detailed documentation
+See SETUP_GUIDE.md                      # Step-by-step setup
+See PROJECT_SUMMARY.md                  # Project overview
+
+═══════════════════════════════════════════════════════════════
+  Made with ❤️ for RentalCommodity
+═══════════════════════════════════════════════════════════════
